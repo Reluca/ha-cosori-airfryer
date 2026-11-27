@@ -1,6 +1,7 @@
 {
   "domain": "cosori_airfryer",
   "name": "COSORI Air Fryer (VeSync)",
+  "categories": ["appliances_cleaning.cooking"],
   "codeowners": ["@Reluca"],
   "config_flow": true,
   "dependencies": [],
