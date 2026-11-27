@@ -22,6 +22,8 @@ Du hast ein anderes Modell? Bitte eine [Modellmeldung](../../issues/new?template
 - Pro Korb (Korb 1 = oben, Korb 2 = unten): Status, Restzeit, Gesamt-Restzeit, Garzeit, Solltemperatur, Programm, Fortschritt, Fertig um, am Gerät eingestellte Vorwahl, Binärsensoren (läuft, pausiert, gezogen, fertig, wartet), Buttons starten, pausieren, fortsetzen, beenden, Pause-Schalter, Eingaben für Start-Programm, -Zeit und -Temperatur sowie eine Event-Entität (`started`, `paused`, `resumed`, `basket_out`, `basket_in`, `finished`, `stopped`).
 - Pro Gerät: aktiver Korb, Sync-Art, "Alles fertig", Verbindung, Buttons für beide Körbe, Startart (Unabhängig / Match / Sync).
 
+Alle Entitäten mit ihrer Bedeutung stehen in **[docs/entities.de.md](docs/entities.de.md)**.
+
 ## Sicherheit: Fernstart ist standardmäßig gesperrt
 
 Starten aus Home Assistant schaltet ein Heizgerät ein. Alle Start-Funktionen (Buttons und Dienste) sind gesperrt, solange der Schalter **Fernstart erlaubt** aus ist. Nach der Installation ist er aus, der Zustand bleibt über Neustarts erhalten. Pause, Fortsetzen und Beenden gehen immer. Nur starten, wenn die Fritteuse beaufsichtigt und korrekt befüllt ist. Die Nutzung erfolgt auf eigene Gefahr, siehe [Lizenz](LICENSE).

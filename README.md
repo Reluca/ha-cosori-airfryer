@@ -22,6 +22,8 @@ Own the device but not this model? Please open a [model report](../../issues/new
 - Per basket (basket 1 = top, basket 2 = bottom): status, remaining time, total remaining time, cook time, target temperature, program, progress, finish time, preset values set on the device, binary sensors (running, paused, basket pulled out, finished, waiting), start/pause/resume/end buttons, pause switch, start program/time/temperature inputs and an event entity (`started`, `paused`, `resumed`, `basket_out`, `basket_in`, `finished`, `stopped`).
 - Per device: active basket, sync type, finish of everything, connection state, buttons for both baskets, start mode (independent / match / sync).
 
+Every entity with its meaning is listed in **[docs/entities.md](docs/entities.md)**.
+
 ## Safety: remote start is locked by default
 
 Starting from Home Assistant switches on a heating appliance. All start functions (buttons and services) are blocked while the switch **Remote start allowed** is off. It is off after installation and keeps its state across restarts. Pause, resume and end always work. Start only when the appliance is supervised and loaded correctly. You use this at your own risk, see the [license](LICENSE).
