@@ -1,0 +1,31 @@
+name: Report a device model / Weiteres Modell melden
+description: Tell us whether your COSORI model works / Funktioniert dein COSORI-Modell?
+labels: [model]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please include the diagnostics download of the integration (Settings → Devices & services → COSORI Air Fryer → ⋮ → Download diagnostics) after checking it for personal data. /
+        Bitte den Diagnose-Download der Integration anhängen und vorher auf persönliche Daten prüfen.
+  - type: input
+    id: model
+    attributes:
+      label: Model / Modell
+      placeholder: CAF-DC111S-AEU, CS358-AF, CAF-TF101S ...
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result / Ergebnis
+      options:
+        - Works completely / Funktioniert vollständig
+        - Reading works, control does not / Lesen geht, Steuern nicht
+        - Device is not found / Gerät wird nicht gefunden
+        - Other / Sonstiges
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes / Anmerkungen

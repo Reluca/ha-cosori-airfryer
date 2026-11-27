@@ -1,0 +1,379 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in to COSORI / VeSync",
+        "description": "Credentials of the VeSync app. The account must contain the air fryer.",
+        "data": {
+          "username": "Email",
+          "password": "Password",
+          "country_code": "Country code (e.g. DE)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Re-authenticate",
+        "description": "The password for {username} is no longer accepted.",
+        "data": {
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Login rejected (check email, password or country code).",
+      "cannot_connect": "Cannot reach the VeSync cloud.",
+      "no_devices": "No supported dual-basket air fryer found in this account.",
+      "unknown": "Unexpected error, see log."
+    },
+    "abort": {
+      "already_configured": "This account is already configured.",
+      "reauth_successful": "Re-authentication successful."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling intervals",
+        "data": {
+          "scan_interval_active": "Interval while cooking (seconds)",
+          "scan_interval_idle": "Interval while idle (seconds)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Basket {chamber} status",
+        "state": {
+          "standby": "Standby",
+          "ready": "Ready",
+          "heating": "Preheating",
+          "cooking": "Cooking",
+          "paused": "Paused",
+          "basket_out": "Basket pulled out",
+          "hold": "Waiting (sync)",
+          "finished": "Finished",
+          "unknown": "Unknown"
+        }
+      },
+      "remaining": {
+        "name": "Basket {chamber} remaining time"
+      },
+      "total_remaining": {
+        "name": "Basket {chamber} total remaining time"
+      },
+      "set_time": {
+        "name": "Basket {chamber} cook time"
+      },
+      "hold_time": {
+        "name": "Basket {chamber} wait time (sync)"
+      },
+      "set_temp": {
+        "name": "Basket {chamber} target temperature"
+      },
+      "mode": {
+        "name": "Basket {chamber} program"
+      },
+      "progress": {
+        "name": "Basket {chamber} progress"
+      },
+      "end_time": {
+        "name": "Basket {chamber} done at"
+      },
+      "start_time": {
+        "name": "Basket {chamber} started at"
+      },
+      "preselect_time": {
+        "name": "Basket {chamber} preselected time"
+      },
+      "preselect_temp": {
+        "name": "Basket {chamber} preselected temperature"
+      },
+      "work_chamber": {
+        "name": "Active basket",
+        "state": {
+          "idle": "None",
+          "chamber_1": "Basket 1",
+          "chamber_2": "Basket 2",
+          "whole": "Whole basket",
+          "both": "Both"
+        }
+      },
+      "sync_type": {
+        "name": "Sync type",
+        "state": {
+          "off": "Off",
+          "match": "Match",
+          "sync": "Sync"
+        }
+      },
+      "active_count": {
+        "name": "Active baskets"
+      },
+      "next_done": {
+        "name": "Next done at"
+      },
+      "all_done": {
+        "name": "All done at"
+      },
+      "last_update": {
+        "name": "Last update"
+      }
+    },
+    "binary_sensor": {
+      "running": {
+        "name": "Basket {chamber} running"
+      },
+      "paused": {
+        "name": "Basket {chamber} paused"
+      },
+      "basket_out": {
+        "name": "Basket {chamber} pulled out"
+      },
+      "finished": {
+        "name": "Basket {chamber} finished"
+      },
+      "waiting": {
+        "name": "Basket {chamber} waiting (sync)"
+      },
+      "online": {
+        "name": "Connection"
+      },
+      "any_running": {
+        "name": "Running"
+      },
+      "sync_active": {
+        "name": "Sync active"
+      },
+      "both_active": {
+        "name": "Both baskets active"
+      }
+    },
+    "button": {
+      "start": {
+        "name": "Basket {chamber} start"
+      },
+      "pause": {
+        "name": "Basket {chamber} pause"
+      },
+      "resume": {
+        "name": "Basket {chamber} resume"
+      },
+      "end": {
+        "name": "Basket {chamber} end"
+      },
+      "start_both": {
+        "name": "Start both baskets"
+      },
+      "pause_all": {
+        "name": "Pause all"
+      },
+      "resume_all": {
+        "name": "Resume all"
+      },
+      "end_all": {
+        "name": "End all"
+      }
+    },
+    "select": {
+      "plan_mode": {
+        "name": "Basket {chamber} start program",
+        "state": {
+          "airfry": "Air Fry",
+          "bake": "Bake",
+          "roast": "Roast",
+          "grill": "Grill",
+          "reheat": "Reheat",
+          "dry": "Dry",
+          "proof": "Proof",
+          "broil": "Broil",
+          "dehydrate": "Dehydrate",
+          "frozen": "Frozen",
+          "warm": "Warm",
+          "custom": "Custom"
+        }
+      },
+      "sync_choice": {
+        "name": "Start type for both baskets",
+        "state": {
+          "off": "Independent",
+          "match": "Match (same settings)",
+          "sync": "Sync (finish together)"
+        }
+      }
+    },
+    "number": {
+      "plan_time": {
+        "name": "Basket {chamber} start time"
+      },
+      "plan_temp": {
+        "name": "Basket {chamber} start temperature"
+      }
+    },
+    "switch": {
+      "pause_switch": {
+        "name": "Basket {chamber} pause"
+      },
+      "remote_start": {
+        "name": "Remote start allowed"
+      }
+    },
+    "event": {
+      "chamber_event": {
+        "name": "Basket {chamber} event"
+      }
+    }
+  },
+  "exceptions": {
+    "remote_start_disabled": {
+      "message": "Remote start is locked. Turn on the 'Remote start allowed' switch first and only start when the air fryer is supervised and loaded correctly."
+    },
+    "command_failed": {
+      "message": "Command '{action}' failed: {error}"
+    },
+    "command_rejected": {
+      "message": "The air fryer or library rejected '{action}' (values out of range, device offline or command not possible). See log."
+    },
+    "unknown_mode": {
+      "message": "Unknown cook mode: {mode}"
+    },
+    "device_not_found": {
+      "message": "Device {device_id} does not belong to this integration."
+    }
+  },
+  "selector": {
+    "chamber": {
+      "options": {
+        "1": "Basket 1",
+        "2": "Basket 2",
+        "both": "Both"
+      }
+    },
+    "sync": {
+      "options": {
+        "off": "Independent",
+        "match": "Match (same settings)",
+        "sync": "Sync (finish together)"
+      }
+    },
+    "mode": {
+      "options": {
+        "airfry": "Air Fry",
+        "bake": "Bake",
+        "roast": "Roast",
+        "grill": "Grill",
+        "reheat": "Reheat",
+        "dry": "Dry",
+        "proof": "Proof"
+      }
+    }
+  },
+  "services": {
+    "start_cook": {
+      "name": "Start cooking",
+      "description": "Starts basket 1, basket 2 or both with identical settings. Requires the remote start switch to be on.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The air fryer."
+        },
+        "chamber": {
+          "name": "Basket",
+          "description": "Basket 1, basket 2 or both."
+        },
+        "mode": {
+          "name": "Program",
+          "description": "Cook mode. Default: the device's first mode (Air Fry)."
+        },
+        "duration": {
+          "name": "Duration (minutes)",
+          "description": "Cook time; defaults to the mode's default. Rounded to the mode's step."
+        },
+        "temperature": {
+          "name": "Temperature",
+          "description": "In the device unit (usually °C); defaults to the mode's default."
+        }
+      }
+    },
+    "start_dual": {
+      "name": "Start both baskets separately",
+      "description": "Starts both baskets with their own settings. Missing basket 2 values are taken from basket 1. Requires the remote start switch.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The air fryer."
+        },
+        "sync": {
+          "name": "Start type",
+          "description": "Off = independent, Match = same settings, Sync = finish together."
+        },
+        "mode": {
+          "name": "Program basket 1",
+          "description": "Cook mode. Default: the device's first mode (Air Fry)."
+        },
+        "duration": {
+          "name": "Duration basket 1 (minutes)",
+          "description": "Cook time; defaults to the mode's default. Rounded to the mode's step."
+        },
+        "temperature": {
+          "name": "Temperature basket 1",
+          "description": "In the device unit (usually °C); defaults to the mode's default."
+        },
+        "mode_2": {
+          "name": "Program basket 2",
+          "description": "Cook mode. Default: the device's first mode (Air Fry)."
+        },
+        "duration_2": {
+          "name": "Duration basket 2 (minutes)",
+          "description": "Cook time; defaults to the mode's default. Rounded to the mode's step."
+        },
+        "temperature_2": {
+          "name": "Temperature basket 2",
+          "description": "In the device unit (usually °C); defaults to the mode's default."
+        }
+      }
+    },
+    "pause": {
+      "name": "Pause",
+      "description": "Pauses one or both baskets.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The air fryer."
+        },
+        "chamber": {
+          "name": "Basket",
+          "description": "Basket 1, basket 2 or both."
+        }
+      }
+    },
+    "resume": {
+      "name": "Resume",
+      "description": "Resumes one or both baskets.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The air fryer."
+        },
+        "chamber": {
+          "name": "Basket",
+          "description": "Basket 1, basket 2 or both."
+        }
+      }
+    },
+    "end": {
+      "name": "End",
+      "description": "Ends cooking in one or both baskets.",
+      "fields": {
+        "device_id": {
+          "name": "Device",
+          "description": "The air fryer."
+        },
+        "chamber": {
+          "name": "Basket",
+          "description": "Basket 1, basket 2 or both."
+        }
+      }
+    }
+  }
+}

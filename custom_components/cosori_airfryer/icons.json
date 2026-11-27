@@ -1,0 +1,74 @@
+{
+  "entity": {
+    "sensor": {
+      "status": {
+        "default": "mdi:toaster-oven",
+        "state": {
+          "standby": "mdi:power-sleep",
+          "ready": "mdi:check-circle-outline",
+          "heating": "mdi:fire",
+          "cooking": "mdi:fire",
+          "paused": "mdi:pause-circle",
+          "basket_out": "mdi:inbox-arrow-up",
+          "hold": "mdi:timer-sand",
+          "finished": "mdi:bell-ring"
+        }
+      },
+      "remaining": { "default": "mdi:timer-sand" },
+      "total_remaining": { "default": "mdi:timer-sand-complete" },
+      "set_time": { "default": "mdi:timer-outline" },
+      "hold_time": { "default": "mdi:timer-pause-outline" },
+      "set_temp": { "default": "mdi:thermometer" },
+      "mode": { "default": "mdi:chef-hat" },
+      "progress": { "default": "mdi:progress-clock" },
+      "end_time": { "default": "mdi:clock-end" },
+      "start_time": { "default": "mdi:clock-start" },
+      "preselect_time": { "default": "mdi:timer-cog-outline" },
+      "preselect_temp": { "default": "mdi:thermometer-auto" },
+      "work_chamber": { "default": "mdi:view-agenda-outline" },
+      "sync_type": { "default": "mdi:sync" },
+      "active_count": { "default": "mdi:counter" },
+      "next_done": { "default": "mdi:clock-alert-outline" },
+      "all_done": { "default": "mdi:clock-check-outline" }
+    },
+    "binary_sensor": {
+      "paused": { "default": "mdi:pause", "state": { "off": "mdi:play-pause" } },
+      "finished": { "default": "mdi:bell-ring", "state": { "off": "mdi:bell-outline" } },
+      "waiting": { "default": "mdi:timer-sand" },
+      "sync_active": { "default": "mdi:sync" },
+      "both_active": { "default": "mdi:numeric-2-box-multiple-outline" }
+    },
+    "button": {
+      "start": { "default": "mdi:play" },
+      "pause": { "default": "mdi:pause" },
+      "resume": { "default": "mdi:play-pause" },
+      "end": { "default": "mdi:stop" },
+      "start_both": { "default": "mdi:play-box-multiple" },
+      "pause_all": { "default": "mdi:pause-box-multiple" },
+      "resume_all": { "default": "mdi:play-box-multiple-outline" },
+      "end_all": { "default": "mdi:stop-circle" }
+    },
+    "select": {
+      "plan_mode": { "default": "mdi:chef-hat" },
+      "sync_choice": { "default": "mdi:sync" }
+    },
+    "number": {
+      "plan_time": { "default": "mdi:timer-cog-outline" },
+      "plan_temp": { "default": "mdi:thermometer-auto" }
+    },
+    "switch": {
+      "pause_switch": { "default": "mdi:pause-circle-outline", "state": { "on": "mdi:pause-circle" } },
+      "remote_start": { "default": "mdi:shield-lock", "state": { "on": "mdi:shield-alert" } }
+    },
+    "event": {
+      "chamber_event": { "default": "mdi:bell-badge-outline" }
+    }
+  },
+  "services": {
+    "start_cook": { "service": "mdi:play" },
+    "start_dual": { "service": "mdi:play-box-multiple" },
+    "pause": { "service": "mdi:pause" },
+    "resume": { "service": "mdi:play-pause" },
+    "end": { "service": "mdi:stop" }
+  }
+}

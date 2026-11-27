@@ -1,0 +1,13 @@
+{
+  "domain": "cosori_airfryer",
+  "name": "COSORI Air Fryer (VeSync)",
+  "codeowners": ["@Reluca"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/Reluca/ha-cosori-airfryer",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/Reluca/ha-cosori-airfryer/issues",
+  "requirements": ["pyvesync>=3.5.1"],
+  "version": "0.1.0"
+}

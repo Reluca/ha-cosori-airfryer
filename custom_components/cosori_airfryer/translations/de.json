@@ -1,0 +1,379 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "COSORI / VeSync anmelden",
+        "description": "Zugangsdaten der VeSync-App. Das Konto muss die Fritteuse enthalten.",
+        "data": {
+          "username": "E-Mail",
+          "password": "Passwort",
+          "country_code": "Ländercode (z. B. DE)"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "description": "Das Passwort für {username} wird nicht mehr akzeptiert.",
+        "data": {
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Anmeldung abgelehnt (E-Mail, Passwort oder Ländercode prüfen).",
+      "cannot_connect": "VeSync-Cloud nicht erreichbar.",
+      "no_devices": "Im Konto wurde keine unterstützte Doppelkorb-Fritteuse gefunden.",
+      "unknown": "Unerwarteter Fehler, siehe Log."
+    },
+    "abort": {
+      "already_configured": "Dieses Konto ist bereits eingerichtet.",
+      "reauth_successful": "Erneute Anmeldung erfolgreich."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Abfrageintervalle",
+        "data": {
+          "scan_interval_active": "Intervall bei laufendem Garvorgang (Sekunden)",
+          "scan_interval_idle": "Intervall im Ruhezustand (Sekunden)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "status": {
+        "name": "Korb {chamber} Status",
+        "state": {
+          "standby": "Bereit",
+          "ready": "Programmiert",
+          "heating": "Heizt vor",
+          "cooking": "Gart",
+          "paused": "Pausiert",
+          "basket_out": "Korb gezogen",
+          "hold": "Wartet (Sync)",
+          "finished": "Fertig",
+          "unknown": "Unbekannt"
+        }
+      },
+      "remaining": {
+        "name": "Korb {chamber} Restzeit"
+      },
+      "total_remaining": {
+        "name": "Korb {chamber} Gesamt-Restzeit"
+      },
+      "set_time": {
+        "name": "Korb {chamber} Garzeit"
+      },
+      "hold_time": {
+        "name": "Korb {chamber} Wartezeit (Sync)"
+      },
+      "set_temp": {
+        "name": "Korb {chamber} Solltemperatur"
+      },
+      "mode": {
+        "name": "Korb {chamber} Programm"
+      },
+      "progress": {
+        "name": "Korb {chamber} Fortschritt"
+      },
+      "end_time": {
+        "name": "Korb {chamber} Fertig um"
+      },
+      "start_time": {
+        "name": "Korb {chamber} Gestartet um"
+      },
+      "preselect_time": {
+        "name": "Korb {chamber} Vorwahl Zeit"
+      },
+      "preselect_temp": {
+        "name": "Korb {chamber} Vorwahl Temperatur"
+      },
+      "work_chamber": {
+        "name": "Aktiver Korb",
+        "state": {
+          "idle": "Keiner",
+          "chamber_1": "Korb 1",
+          "chamber_2": "Korb 2",
+          "whole": "Ganzer Korb",
+          "both": "Beide"
+        }
+      },
+      "sync_type": {
+        "name": "Sync-Art",
+        "state": {
+          "off": "Aus",
+          "match": "Match",
+          "sync": "Sync"
+        }
+      },
+      "active_count": {
+        "name": "Aktive Körbe"
+      },
+      "next_done": {
+        "name": "Nächstes Ende um"
+      },
+      "all_done": {
+        "name": "Alles fertig um"
+      },
+      "last_update": {
+        "name": "Letzte Aktualisierung"
+      }
+    },
+    "binary_sensor": {
+      "running": {
+        "name": "Korb {chamber} läuft"
+      },
+      "paused": {
+        "name": "Korb {chamber} pausiert"
+      },
+      "basket_out": {
+        "name": "Korb {chamber} gezogen"
+      },
+      "finished": {
+        "name": "Korb {chamber} fertig"
+      },
+      "waiting": {
+        "name": "Korb {chamber} wartet (Sync)"
+      },
+      "online": {
+        "name": "Verbindung"
+      },
+      "any_running": {
+        "name": "Läuft"
+      },
+      "sync_active": {
+        "name": "Sync aktiv"
+      },
+      "both_active": {
+        "name": "Beide Körbe aktiv"
+      }
+    },
+    "button": {
+      "start": {
+        "name": "Korb {chamber} starten"
+      },
+      "pause": {
+        "name": "Korb {chamber} pausieren"
+      },
+      "resume": {
+        "name": "Korb {chamber} fortsetzen"
+      },
+      "end": {
+        "name": "Korb {chamber} beenden"
+      },
+      "start_both": {
+        "name": "Beide Körbe starten"
+      },
+      "pause_all": {
+        "name": "Alle pausieren"
+      },
+      "resume_all": {
+        "name": "Alle fortsetzen"
+      },
+      "end_all": {
+        "name": "Alle beenden"
+      }
+    },
+    "select": {
+      "plan_mode": {
+        "name": "Korb {chamber} Start-Programm",
+        "state": {
+          "airfry": "Air Fry",
+          "bake": "Backen",
+          "roast": "Braten",
+          "grill": "Grillen",
+          "reheat": "Aufwärmen",
+          "dry": "Dörren",
+          "proof": "Gehen lassen",
+          "broil": "Überbacken",
+          "dehydrate": "Dörren",
+          "frozen": "Tiefkühlkost",
+          "warm": "Warmhalten",
+          "custom": "Manuell"
+        }
+      },
+      "sync_choice": {
+        "name": "Startart beide Körbe",
+        "state": {
+          "off": "Unabhängig",
+          "match": "Match (gleiche Werte)",
+          "sync": "Sync (gleichzeitig fertig)"
+        }
+      }
+    },
+    "number": {
+      "plan_time": {
+        "name": "Korb {chamber} Start-Zeit"
+      },
+      "plan_temp": {
+        "name": "Korb {chamber} Start-Temperatur"
+      }
+    },
+    "switch": {
+      "pause_switch": {
+        "name": "Korb {chamber} Pause"
+      },
+      "remote_start": {
+        "name": "Fernstart erlaubt"
+      }
+    },
+    "event": {
+      "chamber_event": {
+        "name": "Korb {chamber} Ereignis"
+      }
+    }
+  },
+  "exceptions": {
+    "remote_start_disabled": {
+      "message": "Fernstart ist gesperrt. Zuerst den Schalter 'Fernstart erlaubt' einschalten und nur starten, wenn die Fritteuse beaufsichtigt und korrekt befüllt ist."
+    },
+    "command_failed": {
+      "message": "Befehl '{action}' fehlgeschlagen: {error}"
+    },
+    "command_rejected": {
+      "message": "Die Fritteuse bzw. die Bibliothek hat '{action}' abgelehnt (Werte außerhalb der Grenzen, Gerät offline oder Befehl nicht möglich). Details im Log."
+    },
+    "unknown_mode": {
+      "message": "Unbekanntes Garprogramm: {mode}"
+    },
+    "device_not_found": {
+      "message": "Gerät {device_id} gehört nicht zu dieser Integration."
+    }
+  },
+  "selector": {
+    "chamber": {
+      "options": {
+        "1": "Korb 1",
+        "2": "Korb 2",
+        "both": "Beide"
+      }
+    },
+    "sync": {
+      "options": {
+        "off": "Unabhängig",
+        "match": "Match (gleiche Werte)",
+        "sync": "Sync (gleichzeitig fertig)"
+      }
+    },
+    "mode": {
+      "options": {
+        "airfry": "Air Fry",
+        "bake": "Backen",
+        "roast": "Braten",
+        "grill": "Grillen",
+        "reheat": "Aufwärmen",
+        "dry": "Dörren",
+        "proof": "Gehen lassen"
+      }
+    }
+  },
+  "services": {
+    "start_cook": {
+      "name": "Garvorgang starten",
+      "description": "Startet Korb 1, Korb 2 oder beide mit identischen Werten. Erfordert den eingeschalteten Fernstart-Schalter.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Die Fritteuse."
+        },
+        "chamber": {
+          "name": "Korb",
+          "description": "Korb 1, Korb 2 oder beide."
+        },
+        "mode": {
+          "name": "Programm",
+          "description": "Garprogramm. Ohne Angabe: erstes Programm des Geräts (Air Fry)."
+        },
+        "duration": {
+          "name": "Dauer (Minuten)",
+          "description": "Garzeit; ohne Angabe der Standard des Programms. Wird auf das Raster des Programms gerundet."
+        },
+        "temperature": {
+          "name": "Temperatur",
+          "description": "In der Geräteeinheit (meist °C); ohne Angabe der Standard des Programms."
+        }
+      }
+    },
+    "start_dual": {
+      "name": "Beide Körbe getrennt starten",
+      "description": "Startet beide Körbe mit eigenen Werten. Fehlende Werte von Korb 2 werden von Korb 1 übernommen. Erfordert den Fernstart-Schalter.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Die Fritteuse."
+        },
+        "sync": {
+          "name": "Startart",
+          "description": "Aus = unabhängig, Match = gleiche Werte, Sync = gleichzeitig fertig."
+        },
+        "mode": {
+          "name": "Programm Korb 1",
+          "description": "Garprogramm. Ohne Angabe: erstes Programm des Geräts (Air Fry)."
+        },
+        "duration": {
+          "name": "Dauer Korb 1 (Minuten)",
+          "description": "Garzeit; ohne Angabe der Standard des Programms. Wird auf das Raster des Programms gerundet."
+        },
+        "temperature": {
+          "name": "Temperatur Korb 1",
+          "description": "In der Geräteeinheit (meist °C); ohne Angabe der Standard des Programms."
+        },
+        "mode_2": {
+          "name": "Programm Korb 2",
+          "description": "Garprogramm. Ohne Angabe: erstes Programm des Geräts (Air Fry)."
+        },
+        "duration_2": {
+          "name": "Dauer Korb 2 (Minuten)",
+          "description": "Garzeit; ohne Angabe der Standard des Programms. Wird auf das Raster des Programms gerundet."
+        },
+        "temperature_2": {
+          "name": "Temperatur Korb 2",
+          "description": "In der Geräteeinheit (meist °C); ohne Angabe der Standard des Programms."
+        }
+      }
+    },
+    "pause": {
+      "name": "Pausieren",
+      "description": "Pausiert einen oder beide Körbe.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Die Fritteuse."
+        },
+        "chamber": {
+          "name": "Korb",
+          "description": "Korb 1, Korb 2 oder beide."
+        }
+      }
+    },
+    "resume": {
+      "name": "Fortsetzen",
+      "description": "Setzt einen oder beide Körbe fort.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Die Fritteuse."
+        },
+        "chamber": {
+          "name": "Korb",
+          "description": "Korb 1, Korb 2 oder beide."
+        }
+      }
+    },
+    "end": {
+      "name": "Beenden",
+      "description": "Beendet den Garvorgang in einem oder beiden Körben.",
+      "fields": {
+        "device_id": {
+          "name": "Gerät",
+          "description": "Die Fritteuse."
+        },
+        "chamber": {
+          "name": "Korb",
+          "description": "Korb 1, Korb 2 oder beide."
+        }
+      }
+    }
+  }
+}
