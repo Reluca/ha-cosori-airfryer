@@ -67,6 +67,21 @@ data:
   temperature_2: 170
 ```
 
+## Dashboard-Beispiel
+
+![Beispiel-Dashboard](docs/images/dashboard.jpg)
+
+Eine fertige Ansicht liegt in [`examples/airfryer_dashboard_de.yaml`](examples/airfryer_dashboard_de.yaml): Status, Restzeit mit Fortschrittsbalken, Fertig-Zeit, Programm und Temperatur je Korb, Steuerung mit Rückfrage, Start-Vorgaben, Fernstart-Schalter und Verlaufsdiagramm.
+
+So verwendest du sie:
+
+1. `button-card`, `mushroom` und `apexcharts-card` installieren (zum Beispiel über HACS). Die Ansicht nutzt sie.
+2. Ein neues, leeres Dashboard anlegen, den Raw-Konfigurationseditor öffnen und die Datei einfügen.
+3. Überall `DEVICE_PREFIX` durch das Entity-ID-Präfix deines Geräts ersetzen. Du findest es unter *Entwicklerwerkzeuge → Template* mit `{{ integration_entities('cosori_airfryer') | sort | join('\n') }}`. Es ist alles zwischen dem Domain-Teil und `_korb_1_status`, zum Beispiel `kuche_air_fryer`.
+4. Optional: ein eigenes Bild der Fritteuse unter `/config/www/icons/cosori_turbo_tower.png` ablegen. Die Ansicht zeigt es mit einer Status-Plakette auf jedem Korb.
+
+Hinweis: Die Entity-IDs im Beispiel nutzen die deutschen Namen (`..._korb_1_status`). HA bildet die IDs aus den Namen in der Sprache, die beim Anlegen der Entitäten aktiv war. Läuft deine HA auf Englisch, heißen sie `..._basket_1_status` und müssen angepasst werden. Alle Entitäten stehen in [docs/entities.de.md](docs/entities.de.md).
+
 ## Abfrageintervall
 
 10 s beim Garen, 30 s im Ruhezustand, 60 s wenn die Cloud das Gerät als offline meldet. Einstellbar unter *Konfigurieren*.

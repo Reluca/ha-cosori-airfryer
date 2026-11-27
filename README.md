@@ -67,6 +67,21 @@ data:
   temperature_2: 170
 ```
 
+## Dashboard example
+
+![Example dashboard](docs/images/dashboard.jpg)
+
+A ready-made view is in [`examples/airfryer_dashboard_de.yaml`](examples/airfryer_dashboard_de.yaml): status, remaining time with progress bar, finish time, program and temperature per basket, controls with confirmation, start presets, the remote-start switch and a history chart. The screenshot shows the German interface.
+
+How to use it:
+
+1. Install `button-card`, `mushroom` and `apexcharts-card` (for example through HACS). The view uses them.
+2. Create a new, empty dashboard, open it in the raw configuration editor and paste the file.
+3. Replace `DEVICE_PREFIX` everywhere with your device's entity ID prefix. Find it under *Developer tools → Template* with `{{ integration_entities('cosori_airfryer') | sort | join('\n') }}`, it is everything between the domain and `_korb_1_status`, for example `kitchen_air_fryer`.
+4. Optional: place your own picture of the fryer at `/config/www/icons/cosori_turbo_tower.png`. The view shows it with a status badge on each basket.
+
+Limitations: texts in the example are German, and its entity IDs use the German names (`..._korb_1_status`). HA creates entity IDs from the names in the language that was active when the entities were created. If your HA runs in English, the IDs read `..._basket_1_status` and have to be adapted. The full entity list is in [docs/entities.md](docs/entities.md).
+
 ## Polling
 
 10 s while cooking, 30 s when idle, 60 s when the cloud reports the device as offline. Adjustable under *Configure*.

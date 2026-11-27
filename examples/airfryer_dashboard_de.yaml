@@ -1,0 +1,2685 @@
+title: Airfryer
+views:
+  - type: sections
+    max_columns: 3
+    title: Airfryer
+    path: airfryer
+    icon: mdi:toaster-oven
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Turbo Tower Pro
+            heading_style: title
+            icon: mdi:toaster-oven
+          - type: picture-elements
+            image: /local/icons/cosori_turbo_tower.png
+            elements:
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_1_status
+                name: |-
+                  [[[
+                  const m = {standby: 'Bereit', ready: 'Programmiert', heating: 'Heizt vor', cooking: 'Gart',
+                             paused: 'Pausiert', basket_out: 'Korb gezogen', hold: 'Wartet (Sync)',
+                             finished: 'Fertig', unknown: 'Unbekannt'};
+                  const t = entity.state === 'unavailable' ? 'nicht verfügbar' : (m[entity.state] || entity.state);
+                  return 'Korb 1 · ' + t;
+                  ]]]
+                label: |-
+                  [[[
+                  const st = entity.state;
+                  const num = (id) => { const s = states[id]; return s ? Number(s.state) : NaN; };
+                  const dur = (v) => { const s = Math.max(0, Math.round(v)); const m = Math.floor(s / 60), r = s % 60;
+                                       return m + ':' + String(r).padStart(2, '0') + ' min'; };
+                  const unit = (id) => (states[id] && states[id].attributes.unit_of_measurement) || '°C';
+                  if (['cooking', 'heating', 'paused', 'basket_out', 'hold'].includes(st)) {
+                    const r = num('sensor.DEVICE_PREFIX_korb_1_restzeit'), t = num('sensor.DEVICE_PREFIX_korb_1_solltemperatur');
+                    return [isFinite(r) ? dur(r) : null, isFinite(t) ? t + ' ' + unit('sensor.DEVICE_PREFIX_korb_1_solltemperatur') : null]
+                           .filter(Boolean).join(' · ');
+                  }
+                  if (st === 'standby') {
+                    const pt = num('sensor.DEVICE_PREFIX_korb_1_vorwahl_zeit'), pc = num('sensor.DEVICE_PREFIX_korb_1_vorwahl_temperatur');
+                    if (isFinite(pt) && isFinite(pc)) return 'Vorwahl ' + Math.round(pt / 60) + ' min · ' + pc + ' ' + unit('sensor.DEVICE_PREFIX_korb_1_vorwahl_temperatur');
+                  }
+                  return '';
+                  ]]]
+                show_label: true
+                show_state: false
+                tap_action:
+                  action: more-info
+                hold_action:
+                  action: none
+                state:
+                  - value: cooking
+                    icon: mdi:fire
+                    styles:
+                      card:
+                        - background: '#2e7d32'
+                        - border: '2px solid #ffffff'
+                      icon:
+                        - color: '#ffffff'
+                      name:
+                        - color: '#e8f5e9'
+                      label:
+                        - color: '#e8f5e9'
+                  - value: heating
+                    icon: mdi:fire
+                    styles:
+                      card:
+                        - background: '#d32f2f'
+                        - border: '2px solid #ffffff'
+                      icon:
+                        - color: '#ffffff'
+                      name:
+                        - color: '#ffebee'
+                      label:
+                        - color: '#ffebee'
+                  - value: paused
+                    icon: mdi:pause
+                    styles:
+                      card:
+                        - background: '#f9a825'
+                        - border: '2px solid #ffffff'
+                      icon:
+                        - color: '#4c3c00'
+                      name:
+                        - color: '#4c3c00'
+                      label:
+                        - color: '#4c3c00'
+                  - value: basket_out
+                    icon: mdi:inbox-arrow-up
+                    styles:
+                      card:
+                        - background: '#f57c00'
+                        - border: '2px solid #ffffff'
+                      icon:
+                        - color: '#ffffff'
+                      name:
+                        - color: '#fff3e0'
+                      label:
+                        - color: '#fff3e0'
+                  - value: hold
+                    icon: mdi:timer-sand
+                    styles:
+                      card:
+                        - background: '#4a148c'
+                        - border: '2px solid #ce93d8'
+                      icon:
+                        - color: '#ce93d8'
+                      name:
+                        - color: '#ffffff'
+                      label:
+                        - color: '#ffffff'
+                  - value: ready
+                    icon: mdi:check-circle-outline
+                    styles:
+                      card:
+                        - background: '#1565c0'
+                        - border: 1px solid rgba(255,255,255,0.2)
+                      icon:
+                        - color: '#90caf9'
+                      name:
+                        - color: '#ffffff'
+                      label:
+                        - color: '#ffffff'
+                  - value: finished
+                    icon: mdi:bell-ring
+                    styles:
+                      card:
+                        - background: '#1565c0'
+                        - border: '2px solid #ffffff'
+                      icon:
+                        - color: '#ffffff'
+                      name:
+                        - color: '#ffffff'
+                      label:
+                        - color: '#ffffff'
+                  - value: standby
+                    icon: mdi:power-sleep
+                    styles:
+                      card:
+                        - background: '#3a3a3a'
+                        - border: '1px solid #666'
+                      icon:
+                        - color: '#9e9e9e'
+                      name:
+                        - color: '#aaaaaa'
+                      label:
+                        - color: '#aaaaaa'
+                  - value: unavailable
+                    icon: mdi:cloud-off-outline
+                    styles:
+                      card:
+                        - background: '#424242'
+                        - border: '1px solid #666'
+                      icon:
+                        - color: '#9e9e9e'
+                      name:
+                        - color: '#aaaaaa'
+                      label:
+                        - color: '#aaaaaa'
+                style:
+                  top: 34%
+                  left: 50%
+                  width: 64%
+                styles:
+                  card:
+                    - min-height: 44px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - cursor: pointer
+                    - box-shadow: 0 2px 8px rgba(0,0,0,0.5)
+                  grid:
+                    - grid-template-areas: '"i n" "i l"'
+                    - grid-template-columns: 26px auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 20px
+                    - height: 20px
+                  name:
+                    - font-size: 13px
+                    - font-weight: '700'
+                    - justify-self: start
+                    - text-align: left
+                  label:
+                    - font-size: 12px
+                    - opacity: '0.95'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_2_status
+                name: |-
+                  [[[
+                  const m = {standby: 'Bereit', ready: 'Programmiert', heating: 'Heizt vor', cooking: 'Gart',
+                             paused: 'Pausiert', basket_out: 'Korb gezogen', hold: 'Wartet (Sync)',
+                             finished: 'Fertig', unknown: 'Unbekannt'};
+                  const t = entity.state === 'unavailable' ? 'nicht verfügbar' : (m[entity.state] || entity.state);
+                  return 'Korb 2 · ' + t;
+                  ]]]
+                label: |-
+                  [[[
+                  const st = entity.state;
+                  const num = (id) => { const s = states[id]; return s ? Number(s.state) : NaN; };
+                  const dur = (v) => { const s = Math.max(0, Math.round(v)); const m = Math.floor(s / 60), r = s % 60;
+                                       return m + ':' + String(r).padStart(2, '0') + ' min'; };
+                  const unit = (id) => (states[id] && states[id].attributes.unit_of_measurement) || '°C';
+                  if (['cooking', 'heating', 'paused', 'basket_out', 'hold'].includes(st)) {
+                    const r = num('sensor.DEVICE_PREFIX_korb_2_restzeit'), t = num('sensor.DEVICE_PREFIX_korb_2_solltemperatur');
+                    return [isFinite(r) ? dur(r) : null, isFinite(t) ? t + ' ' + unit('sensor.DEVICE_PREFIX_korb_2_solltemperatur') : null]
+                           .filter(Boolean).join(' · ');
+                  }
+                  if (st === 'standby') {
+                    const pt = num('sensor.DEVICE_PREFIX_korb_2_vorwahl_zeit'), pc = num('sensor.DEVICE_PREFIX_korb_2_vorwahl_temperatur');
+                    if (isFinite(pt) && isFinite(pc)) return 'Vorwahl ' + Math.round(pt / 60) + ' min · ' + pc + ' ' + unit('sensor.DEVICE_PREFIX_korb_2_vorwahl_temperatur');
+                  }
+                  return '';
+                  ]]]
+                show_label: true
+                show_state: false
+                tap_action:
+                  action: more-info
+                hold_action:
+                  action: none
+                state:
+                  - value: cooking
+                    icon: mdi:fire
+                    styles:
+                      card:
+                        - background: '#2e7d32'
+                        - border: '2px solid #ffffff'
+                      icon:
+                        - color: '#ffffff'
+                      name:
+                        - color: '#e8f5e9'
+                      label:
+                        - color: '#e8f5e9'
+                  - value: heating
+                    icon: mdi:fire
+                    styles:
+                      card:
+                        - background: '#d32f2f'
+                        - border: '2px solid #ffffff'
+                      icon:
+                        - color: '#ffffff'
+                      name:
+                        - color: '#ffebee'
+                      label:
+                        - color: '#ffebee'
+                  - value: paused
+                    icon: mdi:pause
+                    styles:
+                      card:
+                        - background: '#f9a825'
+                        - border: '2px solid #ffffff'
+                      icon:
+                        - color: '#4c3c00'
+                      name:
+                        - color: '#4c3c00'
+                      label:
+                        - color: '#4c3c00'
+                  - value: basket_out
+                    icon: mdi:inbox-arrow-up
+                    styles:
+                      card:
+                        - background: '#f57c00'
+                        - border: '2px solid #ffffff'
+                      icon:
+                        - color: '#ffffff'
+                      name:
+                        - color: '#fff3e0'
+                      label:
+                        - color: '#fff3e0'
+                  - value: hold
+                    icon: mdi:timer-sand
+                    styles:
+                      card:
+                        - background: '#4a148c'
+                        - border: '2px solid #ce93d8'
+                      icon:
+                        - color: '#ce93d8'
+                      name:
+                        - color: '#ffffff'
+                      label:
+                        - color: '#ffffff'
+                  - value: ready
+                    icon: mdi:check-circle-outline
+                    styles:
+                      card:
+                        - background: '#1565c0'
+                        - border: 1px solid rgba(255,255,255,0.2)
+                      icon:
+                        - color: '#90caf9'
+                      name:
+                        - color: '#ffffff'
+                      label:
+                        - color: '#ffffff'
+                  - value: finished
+                    icon: mdi:bell-ring
+                    styles:
+                      card:
+                        - background: '#1565c0'
+                        - border: '2px solid #ffffff'
+                      icon:
+                        - color: '#ffffff'
+                      name:
+                        - color: '#ffffff'
+                      label:
+                        - color: '#ffffff'
+                  - value: standby
+                    icon: mdi:power-sleep
+                    styles:
+                      card:
+                        - background: '#3a3a3a'
+                        - border: '1px solid #666'
+                      icon:
+                        - color: '#9e9e9e'
+                      name:
+                        - color: '#aaaaaa'
+                      label:
+                        - color: '#aaaaaa'
+                  - value: unavailable
+                    icon: mdi:cloud-off-outline
+                    styles:
+                      card:
+                        - background: '#424242'
+                        - border: '1px solid #666'
+                      icon:
+                        - color: '#9e9e9e'
+                      name:
+                        - color: '#aaaaaa'
+                      label:
+                        - color: '#aaaaaa'
+                style:
+                  top: 77%
+                  left: 50%
+                  width: 64%
+                styles:
+                  card:
+                    - min-height: 44px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - cursor: pointer
+                    - box-shadow: 0 2px 8px rgba(0,0,0,0.5)
+                  grid:
+                    - grid-template-areas: '"i n" "i l"'
+                    - grid-template-columns: 26px auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 20px
+                    - height: 20px
+                  name:
+                    - font-size: 13px
+                    - font-weight: '700'
+                    - justify-self: start
+                    - text-align: left
+                  label:
+                    - font-size: 12px
+                    - opacity: '0.95'
+                    - justify-self: start
+                    - text-align: left
+          - square: false
+            type: grid
+            columns: 2
+            cards:
+              - type: custom:button-card
+                entity: binary_sensor.DEVICE_PREFIX_verbindung
+                name: Verbindung
+                icon: mdi:cloud-check-outline
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (entity.state === 'on') return 'verbunden';
+                  if (entity.state === 'off') return 'offline';
+                  return '–';
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_aktiver_korb
+                name: Aktiver Korb
+                icon: mdi:view-agenda-outline
+                show_state: true
+                state_display: |-
+                  [[[
+                  const m = {idle: 'keiner', chamber_1: 'Korb 1', chamber_2: 'Korb 2', whole: 'ganzer Korb', both: 'beide'};
+                  if (['unavailable', 'unknown'].includes(entity.state)) return '–';
+                  return m[entity.state] || entity.state;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_nachstes_ende_um
+                name: Nächstes Ende
+                icon: mdi:clock-alert-outline
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  const d = new Date(entity.state);
+                  return isNaN(d) ? '–' : d.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'});
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_alles_fertig_um
+                name: Alles fertig
+                icon: mdi:clock-check-outline
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  const d = new Date(entity.state);
+                  return isNaN(d) ? '–' : d.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'});
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+          - type: markdown
+            content: |-
+              **Farben der Körbe im Bild:** 🟢 gart · 🔴 heizt vor · 🟡 pausiert · 🟠 Korb gezogen · 🟣 wartet (Sync) · 🔵 fertig / programmiert · ⚫ bereit
+
+              Tippen auf einen Korb im Bild öffnet dessen Details.
+      - type: grid
+        cards:
+          - type: heading
+            heading: Korb 1 (oben)
+            heading_style: title
+            icon: mdi:numeric-1-box-outline
+          - square: false
+            type: grid
+            columns: 2
+            cards:
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_1_status
+                name: Status
+                icon: mdi:toaster-oven
+                show_state: true
+                state_display: |-
+                  [[[
+                  const m = {standby: 'Bereit', ready: 'Programmiert', heating: 'Heizt vor', cooking: 'Gart',
+                             paused: 'Pausiert', basket_out: 'Korb gezogen', hold: 'Wartet (Sync)',
+                             finished: 'Fertig', unknown: 'Unbekannt'};
+                  if (entity.state === 'unavailable') return 'nicht verfügbar';
+                  return m[entity.state] || entity.state;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_1_restzeit
+                name: Restzeit
+                icon: mdi:timer-sand
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  const v = Number(entity.state);
+                  if (!isFinite(v)) return '–';
+                  const s = Math.max(0, Math.round(v));
+                  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+                  const mm = String(m).padStart(2, '0'), rr = String(r).padStart(2, '0');
+                  return h > 0 ? `${h}:${mm}:${rr} h` : `${m}:${rr} min`;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - cursor: default
+                    - background: |-
+                        [[[
+                        const s = states['sensor.DEVICE_PREFIX_korb_1_fortschritt'];
+                        const p = s && isFinite(Number(s.state)) ? Math.min(100, Math.max(0, Number(s.state))) : 0;
+                        return `linear-gradient(90deg, #7b1fa2 ${p}%, #4a148c ${p}%)`;
+                        ]]]
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_1_fertig_um
+                name: Fertig um
+                icon: mdi:clock-end
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  const d = new Date(entity.state);
+                  return isNaN(d) ? '–' : d.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'});
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_1_fortschritt
+                name: Fortschritt
+                icon: mdi:progress-clock
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  const v = Number(entity.state);
+                  return isFinite(v) ? `${Math.round(v)} %` : '–';
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_1_programm
+                name: Programm
+                icon: mdi:chef-hat
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  const m = {airfry: 'Air Fry', bake: 'Backen', roast: 'Braten', grill: 'Grillen',
+                             reheat: 'Aufwärmen', dry: 'Dörren', proof: 'Gehen lassen'};
+                  return m[String(entity.state).toLowerCase()] || entity.state;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_1_solltemperatur
+                name: Solltemperatur
+                icon: mdi:thermometer
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  return `${entity.state} ${entity.attributes.unit_of_measurement || ''}`.trim();
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_1_garzeit
+                name: Garzeit
+                icon: mdi:timer-outline
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  const v = Number(entity.state);
+                  if (!isFinite(v)) return '–';
+                  const s = Math.max(0, Math.round(v));
+                  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+                  const mm = String(m).padStart(2, '0'), rr = String(r).padStart(2, '0');
+                  return h > 0 ? `${h}:${mm}:${rr} h` : `${m}:${rr} min`;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_1_gesamt_restzeit
+                name: Gesamt-Restzeit
+                icon: mdi:timer-sand-complete
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  const v = Number(entity.state);
+                  if (!isFinite(v)) return '–';
+                  const s = Math.max(0, Math.round(v));
+                  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+                  const mm = String(m).padStart(2, '0'), rr = String(r).padStart(2, '0');
+                  return h > 0 ? `${h}:${mm}:${rr} h` : `${m}:${rr} min`;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_1_vorwahl_zeit
+                name: Vorwahl am Gerät
+                icon: mdi:timer-cog-outline
+                show_state: true
+                state_display: |-
+                  [[[
+                  const t = Number(entity.state);
+                  const c = states['sensor.DEVICE_PREFIX_korb_1_vorwahl_temperatur'];
+                  if (!isFinite(t) || ['unavailable', 'unknown'].includes(entity.state)) return '–';
+                  const temp = c && isFinite(Number(c.state)) ? ' · ' + c.state + ' ' + (c.attributes.unit_of_measurement || '') : '';
+                  return Math.round(t / 60) + ' min' + temp;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: event.DEVICE_PREFIX_korb_1_ereignis
+                name: Letztes Ereignis
+                icon: mdi:bell-badge-outline
+                show_state: true
+                state_display: |-
+                  [[[
+                  const m = {started: 'gestartet', paused: 'pausiert', resumed: 'fortgesetzt', basket_out: 'Korb gezogen',
+                             basket_in: 'Korb eingeschoben', finished: 'fertig', stopped: 'gestoppt'};
+                  if (['unavailable', 'unknown', undefined, null].includes(entity.state)) return '–';
+                  const t = m[entity.attributes.event_type] || entity.attributes.event_type || '–';
+                  const d = new Date(entity.state);
+                  const when = isNaN(d) ? '' : ' · ' + d.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'});
+                  return t + when;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+          - type: heading
+            heading: Steuerung
+            heading_style: title
+            icon: mdi:gamepad-variant-outline
+          - square: false
+            type: grid
+            columns: 2
+            cards:
+              - type: custom:button-card
+                entity: button.DEVICE_PREFIX_korb_1_starten
+                name: Starten
+                icon: mdi:play
+                show_state: false
+                tap_action:
+                  action: call-service
+                  service: button.press
+                  target:
+                    entity_id: button.DEVICE_PREFIX_korb_1_starten
+                  confirmation:
+                    text: Garvorgang in Korb 1 starten? Fritteuse beaufsichtigt und korrekt befüllt?
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - background: '#3a3a3a'
+                    - border: '1px solid #666'
+                    - cursor: pointer
+                  grid:
+                    - grid-template-areas: '"i n" "i l"'
+                    - grid-template-columns: 32px auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: |-
+                        [[[
+                        return states['switch.DEVICE_PREFIX_fernstart_erlaubt'] && states['switch.DEVICE_PREFIX_fernstart_erlaubt'].state === 'on' ? '#66bb6a' : '#9e9e9e';
+                        ]]]
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#cccccc'
+                    - justify-self: start
+                    - text-align: left
+                  label:
+                    - font-size: 12px
+                    - opacity: '0.9'
+                    - justify-self: start
+                    - text-align: left
+                    - color: |-
+                        [[[
+                        return states['switch.DEVICE_PREFIX_fernstart_erlaubt'] && states['switch.DEVICE_PREFIX_fernstart_erlaubt'].state === 'on' ? '#aaaaaa' : '#ef9a9a';
+                        ]]]
+                show_label: true
+                label: |-
+                  [[[
+                  return states['switch.DEVICE_PREFIX_fernstart_erlaubt'] && states['switch.DEVICE_PREFIX_fernstart_erlaubt'].state === 'on' ? 'aus den Vorgaben unten' : 'gesperrt (Fernstart aus)';
+                  ]]]
+              - type: custom:button-card
+                entity: button.DEVICE_PREFIX_korb_1_beenden
+                name: Beenden
+                icon: mdi:stop
+                show_state: false
+                tap_action:
+                  action: call-service
+                  service: button.press
+                  target:
+                    entity_id: button.DEVICE_PREFIX_korb_1_beenden
+                  confirmation:
+                    text: Garvorgang in Korb 1 beenden?
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - background: '#3a3a3a'
+                    - border: '1px solid #666'
+                    - cursor: pointer
+                  grid:
+                    - grid-template-areas: '"i n"'
+                    - grid-template-columns: 32px auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#e57373'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#cccccc'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: switch.DEVICE_PREFIX_korb_1_pause
+                name: Pause
+                icon: mdi:pause-circle-outline
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (entity.state === 'on') return 'pausiert';
+                  if (entity.state === 'off') return 'nicht pausiert';
+                  return '–';
+                  ]]]
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+                state:
+                  - value: 'on'
+                    icon: mdi:pause-circle
+                    styles:
+                      card:
+                        - background: '#f9a825'
+                        - border: '2px solid #ffffff'
+                      icon:
+                        - color: '#4c3c00'
+                      name:
+                        - color: '#4c3c00'
+                      state:
+                        - color: '#4c3c00'
+                  - value: 'off'
+                    styles:
+                      card:
+                        - background: '#3a3a3a'
+                        - border: '1px solid #666'
+                      icon:
+                        - color: '#9e9e9e'
+                      name:
+                        - color: '#cccccc'
+                      state:
+                        - color: '#aaaaaa'
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - cursor: pointer
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 12px
+                    - opacity: '0.8'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: button.DEVICE_PREFIX_korb_1_fortsetzen
+                name: Fortsetzen
+                icon: mdi:play-pause
+                show_state: false
+                tap_action:
+                  action: call-service
+                  service: button.press
+                  target:
+                    entity_id: button.DEVICE_PREFIX_korb_1_fortsetzen
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - background: '#3a3a3a'
+                    - border: '1px solid #666'
+                    - cursor: pointer
+                  grid:
+                    - grid-template-areas: '"i n"'
+                    - grid-template-columns: 32px auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#66bb6a'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#cccccc'
+                    - justify-self: start
+                    - text-align: left
+          - type: heading
+            heading: Start-Vorgaben
+            heading_style: title
+            icon: mdi:tune-variant
+          - square: false
+            type: grid
+            columns: 1
+            cards:
+              - type: custom:mushroom-select-card
+                entity: select.DEVICE_PREFIX_korb_1_start_programm
+                name: Programm
+                layout: horizontal
+                secondary_info: none
+              - type: custom:mushroom-number-card
+                entity: number.DEVICE_PREFIX_korb_1_start_zeit
+                name: Zeit
+                icon: mdi:timer-cog-outline
+                icon_color: blue
+                display_mode: buttons
+                layout: horizontal
+              - type: custom:mushroom-number-card
+                entity: number.DEVICE_PREFIX_korb_1_start_temperatur
+                name: Temperatur
+                icon: mdi:thermometer-auto
+                icon_color: blue
+                display_mode: buttons
+                layout: horizontal
+      - type: grid
+        cards:
+          - type: heading
+            heading: Korb 2 (unten)
+            heading_style: title
+            icon: mdi:numeric-2-box-outline
+          - square: false
+            type: grid
+            columns: 2
+            cards:
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_2_status
+                name: Status
+                icon: mdi:toaster-oven
+                show_state: true
+                state_display: |-
+                  [[[
+                  const m = {standby: 'Bereit', ready: 'Programmiert', heating: 'Heizt vor', cooking: 'Gart',
+                             paused: 'Pausiert', basket_out: 'Korb gezogen', hold: 'Wartet (Sync)',
+                             finished: 'Fertig', unknown: 'Unbekannt'};
+                  if (entity.state === 'unavailable') return 'nicht verfügbar';
+                  return m[entity.state] || entity.state;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_2_restzeit
+                name: Restzeit
+                icon: mdi:timer-sand
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  const v = Number(entity.state);
+                  if (!isFinite(v)) return '–';
+                  const s = Math.max(0, Math.round(v));
+                  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+                  const mm = String(m).padStart(2, '0'), rr = String(r).padStart(2, '0');
+                  return h > 0 ? `${h}:${mm}:${rr} h` : `${m}:${rr} min`;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - cursor: default
+                    - background: |-
+                        [[[
+                        const s = states['sensor.DEVICE_PREFIX_korb_2_fortschritt'];
+                        const p = s && isFinite(Number(s.state)) ? Math.min(100, Math.max(0, Number(s.state))) : 0;
+                        return `linear-gradient(90deg, #7b1fa2 ${p}%, #4a148c ${p}%)`;
+                        ]]]
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_2_fertig_um
+                name: Fertig um
+                icon: mdi:clock-end
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  const d = new Date(entity.state);
+                  return isNaN(d) ? '–' : d.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'});
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_2_fortschritt
+                name: Fortschritt
+                icon: mdi:progress-clock
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  const v = Number(entity.state);
+                  return isFinite(v) ? `${Math.round(v)} %` : '–';
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_2_programm
+                name: Programm
+                icon: mdi:chef-hat
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  const m = {airfry: 'Air Fry', bake: 'Backen', roast: 'Braten', grill: 'Grillen',
+                             reheat: 'Aufwärmen', dry: 'Dörren', proof: 'Gehen lassen'};
+                  return m[String(entity.state).toLowerCase()] || entity.state;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_2_solltemperatur
+                name: Solltemperatur
+                icon: mdi:thermometer
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  return `${entity.state} ${entity.attributes.unit_of_measurement || ''}`.trim();
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_2_garzeit
+                name: Garzeit
+                icon: mdi:timer-outline
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  const v = Number(entity.state);
+                  if (!isFinite(v)) return '–';
+                  const s = Math.max(0, Math.round(v));
+                  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+                  const mm = String(m).padStart(2, '0'), rr = String(r).padStart(2, '0');
+                  return h > 0 ? `${h}:${mm}:${rr} h` : `${m}:${rr} min`;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_2_gesamt_restzeit
+                name: Gesamt-Restzeit
+                icon: mdi:timer-sand-complete
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  const v = Number(entity.state);
+                  if (!isFinite(v)) return '–';
+                  const s = Math.max(0, Math.round(v));
+                  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+                  const mm = String(m).padStart(2, '0'), rr = String(r).padStart(2, '0');
+                  return h > 0 ? `${h}:${mm}:${rr} h` : `${m}:${rr} min`;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_korb_2_vorwahl_zeit
+                name: Vorwahl am Gerät
+                icon: mdi:timer-cog-outline
+                show_state: true
+                state_display: |-
+                  [[[
+                  const t = Number(entity.state);
+                  const c = states['sensor.DEVICE_PREFIX_korb_2_vorwahl_temperatur'];
+                  if (!isFinite(t) || ['unavailable', 'unknown'].includes(entity.state)) return '–';
+                  const temp = c && isFinite(Number(c.state)) ? ' · ' + c.state + ' ' + (c.attributes.unit_of_measurement || '') : '';
+                  return Math.round(t / 60) + ' min' + temp;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: event.DEVICE_PREFIX_korb_2_ereignis
+                name: Letztes Ereignis
+                icon: mdi:bell-badge-outline
+                show_state: true
+                state_display: |-
+                  [[[
+                  const m = {started: 'gestartet', paused: 'pausiert', resumed: 'fortgesetzt', basket_out: 'Korb gezogen',
+                             basket_in: 'Korb eingeschoben', finished: 'fertig', stopped: 'gestoppt'};
+                  if (['unavailable', 'unknown', undefined, null].includes(entity.state)) return '–';
+                  const t = m[entity.attributes.event_type] || entity.attributes.event_type || '–';
+                  const d = new Date(entity.state);
+                  const when = isNaN(d) ? '' : ' · ' + d.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit'});
+                  return t + when;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+          - type: heading
+            heading: Steuerung
+            heading_style: title
+            icon: mdi:gamepad-variant-outline
+          - square: false
+            type: grid
+            columns: 2
+            cards:
+              - type: custom:button-card
+                entity: button.DEVICE_PREFIX_korb_2_starten
+                name: Starten
+                icon: mdi:play
+                show_state: false
+                tap_action:
+                  action: call-service
+                  service: button.press
+                  target:
+                    entity_id: button.DEVICE_PREFIX_korb_2_starten
+                  confirmation:
+                    text: Garvorgang in Korb 2 starten? Fritteuse beaufsichtigt und korrekt befüllt?
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - background: '#3a3a3a'
+                    - border: '1px solid #666'
+                    - cursor: pointer
+                  grid:
+                    - grid-template-areas: '"i n" "i l"'
+                    - grid-template-columns: 32px auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: |-
+                        [[[
+                        return states['switch.DEVICE_PREFIX_fernstart_erlaubt'] && states['switch.DEVICE_PREFIX_fernstart_erlaubt'].state === 'on' ? '#66bb6a' : '#9e9e9e';
+                        ]]]
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#cccccc'
+                    - justify-self: start
+                    - text-align: left
+                  label:
+                    - font-size: 12px
+                    - opacity: '0.9'
+                    - justify-self: start
+                    - text-align: left
+                    - color: |-
+                        [[[
+                        return states['switch.DEVICE_PREFIX_fernstart_erlaubt'] && states['switch.DEVICE_PREFIX_fernstart_erlaubt'].state === 'on' ? '#aaaaaa' : '#ef9a9a';
+                        ]]]
+                show_label: true
+                label: |-
+                  [[[
+                  return states['switch.DEVICE_PREFIX_fernstart_erlaubt'] && states['switch.DEVICE_PREFIX_fernstart_erlaubt'].state === 'on' ? 'aus den Vorgaben unten' : 'gesperrt (Fernstart aus)';
+                  ]]]
+              - type: custom:button-card
+                entity: button.DEVICE_PREFIX_korb_2_beenden
+                name: Beenden
+                icon: mdi:stop
+                show_state: false
+                tap_action:
+                  action: call-service
+                  service: button.press
+                  target:
+                    entity_id: button.DEVICE_PREFIX_korb_2_beenden
+                  confirmation:
+                    text: Garvorgang in Korb 2 beenden?
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - background: '#3a3a3a'
+                    - border: '1px solid #666'
+                    - cursor: pointer
+                  grid:
+                    - grid-template-areas: '"i n"'
+                    - grid-template-columns: 32px auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#e57373'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#cccccc'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: switch.DEVICE_PREFIX_korb_2_pause
+                name: Pause
+                icon: mdi:pause-circle-outline
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (entity.state === 'on') return 'pausiert';
+                  if (entity.state === 'off') return 'nicht pausiert';
+                  return '–';
+                  ]]]
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+                state:
+                  - value: 'on'
+                    icon: mdi:pause-circle
+                    styles:
+                      card:
+                        - background: '#f9a825'
+                        - border: '2px solid #ffffff'
+                      icon:
+                        - color: '#4c3c00'
+                      name:
+                        - color: '#4c3c00'
+                      state:
+                        - color: '#4c3c00'
+                  - value: 'off'
+                    styles:
+                      card:
+                        - background: '#3a3a3a'
+                        - border: '1px solid #666'
+                      icon:
+                        - color: '#9e9e9e'
+                      name:
+                        - color: '#cccccc'
+                      state:
+                        - color: '#aaaaaa'
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - cursor: pointer
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 12px
+                    - opacity: '0.8'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: button.DEVICE_PREFIX_korb_2_fortsetzen
+                name: Fortsetzen
+                icon: mdi:play-pause
+                show_state: false
+                tap_action:
+                  action: call-service
+                  service: button.press
+                  target:
+                    entity_id: button.DEVICE_PREFIX_korb_2_fortsetzen
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - background: '#3a3a3a'
+                    - border: '1px solid #666'
+                    - cursor: pointer
+                  grid:
+                    - grid-template-areas: '"i n"'
+                    - grid-template-columns: 32px auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#66bb6a'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#cccccc'
+                    - justify-self: start
+                    - text-align: left
+          - type: heading
+            heading: Start-Vorgaben
+            heading_style: title
+            icon: mdi:tune-variant
+          - square: false
+            type: grid
+            columns: 1
+            cards:
+              - type: custom:mushroom-select-card
+                entity: select.DEVICE_PREFIX_korb_2_start_programm
+                name: Programm
+                layout: horizontal
+                secondary_info: none
+              - type: custom:mushroom-number-card
+                entity: number.DEVICE_PREFIX_korb_2_start_zeit
+                name: Zeit
+                icon: mdi:timer-cog-outline
+                icon_color: blue
+                display_mode: buttons
+                layout: horizontal
+              - type: custom:mushroom-number-card
+                entity: number.DEVICE_PREFIX_korb_2_start_temperatur
+                name: Temperatur
+                icon: mdi:thermometer-auto
+                icon_color: blue
+                display_mode: buttons
+                layout: horizontal
+      - type: grid
+        cards:
+          - type: heading
+            heading: Fernstart
+            heading_style: title
+            icon: mdi:shield-lock-outline
+          - square: false
+            type: grid
+            columns: 1
+            cards:
+              - type: custom:button-card
+                entity: switch.DEVICE_PREFIX_fernstart_erlaubt
+                name: Fernstart erlaubt
+                icon: mdi:shield-lock
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (entity.state === 'on') return 'FREIGEGEBEN – Start aus HA möglich';
+                  if (entity.state === 'off') return 'gesperrt';
+                  return '–';
+                  ]]]
+                tap_action:
+                  action: toggle
+                hold_action:
+                  action: more-info
+                state:
+                  - value: 'on'
+                    icon: mdi:shield-alert
+                    styles:
+                      card:
+                        - background: '#c62828'
+                        - border: '2px solid #ffffff'
+                      icon:
+                        - color: '#ffffff'
+                      name:
+                        - color: '#ffffff'
+                      state:
+                        - color: '#ffebee'
+                  - value: 'off'
+                    styles:
+                      card:
+                        - background: '#3a3a3a'
+                        - border: '1px solid #666'
+                      icon:
+                        - color: '#9e9e9e'
+                      name:
+                        - color: '#cccccc'
+                      state:
+                        - color: '#aaaaaa'
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - cursor: pointer
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 12px
+                    - font-weight: bold
+                    - justify-self: start
+                    - text-align: left
+          - type: heading
+            heading: Beide Körbe
+            heading_style: title
+            icon: mdi:view-agenda
+          - type: custom:mushroom-select-card
+            entity: select.DEVICE_PREFIX_startart_beide_korbe
+            name: Startart
+            layout: horizontal
+            secondary_info: none
+          - square: false
+            type: grid
+            columns: 2
+            cards:
+              - type: custom:button-card
+                entity: button.DEVICE_PREFIX_beide_korbe_starten
+                name: Beide starten
+                icon: mdi:play-box-multiple
+                show_state: false
+                tap_action:
+                  action: call-service
+                  service: button.press
+                  target:
+                    entity_id: button.DEVICE_PREFIX_beide_korbe_starten
+                  confirmation:
+                    text: Beide Körbe mit den Vorgaben starten? Fritteuse beaufsichtigt und korrekt befüllt?
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - background: '#3a3a3a'
+                    - border: '1px solid #666'
+                    - cursor: pointer
+                  grid:
+                    - grid-template-areas: '"i n" "i l"'
+                    - grid-template-columns: 32px auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: |-
+                        [[[
+                        return states['switch.DEVICE_PREFIX_fernstart_erlaubt'] && states['switch.DEVICE_PREFIX_fernstart_erlaubt'].state === 'on' ? '#66bb6a' : '#9e9e9e';
+                        ]]]
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#cccccc'
+                    - justify-self: start
+                    - text-align: left
+                  label:
+                    - font-size: 12px
+                    - opacity: '0.9'
+                    - justify-self: start
+                    - text-align: left
+                    - color: |-
+                        [[[
+                        return states['switch.DEVICE_PREFIX_fernstart_erlaubt'] && states['switch.DEVICE_PREFIX_fernstart_erlaubt'].state === 'on' ? '#aaaaaa' : '#ef9a9a';
+                        ]]]
+                show_label: true
+                label: |-
+                  [[[
+                  return states['switch.DEVICE_PREFIX_fernstart_erlaubt'] && states['switch.DEVICE_PREFIX_fernstart_erlaubt'].state === 'on' ? 'nach Startart unten' : 'gesperrt (Fernstart aus)';
+                  ]]]
+              - type: custom:button-card
+                entity: button.DEVICE_PREFIX_alle_beenden
+                name: Alle beenden
+                icon: mdi:stop-circle
+                show_state: false
+                tap_action:
+                  action: call-service
+                  service: button.press
+                  target:
+                    entity_id: button.DEVICE_PREFIX_alle_beenden
+                  confirmation:
+                    text: Garvorgang in beiden Körben beenden?
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - background: '#3a3a3a'
+                    - border: '1px solid #666'
+                    - cursor: pointer
+                  grid:
+                    - grid-template-areas: '"i n"'
+                    - grid-template-columns: 32px auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#e57373'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#cccccc'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: button.DEVICE_PREFIX_alle_pausieren
+                name: Alle pausieren
+                icon: mdi:pause-box-multiple
+                show_state: false
+                tap_action:
+                  action: call-service
+                  service: button.press
+                  target:
+                    entity_id: button.DEVICE_PREFIX_alle_pausieren
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - background: '#3a3a3a'
+                    - border: '1px solid #666'
+                    - cursor: pointer
+                  grid:
+                    - grid-template-areas: '"i n"'
+                    - grid-template-columns: 32px auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ffd54f'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#cccccc'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: button.DEVICE_PREFIX_alle_fortsetzen
+                name: Alle fortsetzen
+                icon: mdi:play-box-multiple-outline
+                show_state: false
+                tap_action:
+                  action: call-service
+                  service: button.press
+                  target:
+                    entity_id: button.DEVICE_PREFIX_alle_fortsetzen
+                hold_action:
+                  action: more-info
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - background: '#3a3a3a'
+                    - border: '1px solid #666'
+                    - cursor: pointer
+                  grid:
+                    - grid-template-areas: '"i n"'
+                    - grid-template-columns: 32px auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#66bb6a'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#cccccc'
+                    - justify-self: start
+                    - text-align: left
+          - type: heading
+            heading: Gerät
+            heading_style: title
+            icon: mdi:information-outline
+          - square: false
+            type: grid
+            columns: 2
+            cards:
+              - type: custom:button-card
+                entity: binary_sensor.DEVICE_PREFIX_verbindung
+                name: Verbindung
+                icon: mdi:cloud-check-outline
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (entity.state === 'on') return 'verbunden';
+                  if (entity.state === 'off') return 'offline';
+                  return '–';
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_aktiver_korb
+                name: Aktiver Korb
+                icon: mdi:view-agenda-outline
+                show_state: true
+                state_display: |-
+                  [[[
+                  const m = {idle: 'keiner', chamber_1: 'Korb 1', chamber_2: 'Korb 2', whole: 'ganzer Korb', both: 'beide'};
+                  if (['unavailable', 'unknown'].includes(entity.state)) return '–';
+                  return m[entity.state] || entity.state;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_sync_art
+                name: Sync-Art
+                icon: mdi:sync
+                show_state: true
+                state_display: |-
+                  [[[
+                  const m = {off: 'aus', match: 'Match', sync: 'Sync'};
+                  if (['unavailable', 'unknown'].includes(entity.state)) return '–';
+                  return m[entity.state] || entity.state;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: binary_sensor.DEVICE_PREFIX_sync_aktiv
+                name: Sync aktiv
+                icon: mdi:sync-circle
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (entity.state === 'on') return 'ja';
+                  if (entity.state === 'off') return 'nein';
+                  return '–';
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_aktive_korbe
+                name: Aktive Körbe
+                icon: mdi:counter
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  return entity.state;
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: binary_sensor.DEVICE_PREFIX_beide_korbe_aktiv
+                name: Beide Körbe aktiv
+                icon: mdi:numeric-2-box-multiple-outline
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (entity.state === 'on') return 'ja';
+                  if (entity.state === 'off') return 'nein';
+                  return '–';
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+              - type: custom:button-card
+                entity: sensor.DEVICE_PREFIX_letzte_aktualisierung
+                name: Letzte Abfrage
+                icon: mdi:update
+                show_state: true
+                state_display: |-
+                  [[[
+                  if (['unavailable','unknown',undefined,null,''].includes(entity.state)) return '–';
+                  const d = new Date(entity.state);
+                  return isNaN(d) ? '–' : d.toLocaleTimeString('de-DE', {hour: '2-digit', minute: '2-digit', second: '2-digit'});
+                  ]]]
+                tap_action:
+                  action: none
+                hold_action:
+                  action: more-info
+                double_tap_action:
+                  action: none
+                styles:
+                  card:
+                    - height: 60px
+                    - padding: 6px 10px
+                    - border-radius: 10px
+                    - border: 1px solid rgba(255,255,255,0.2)
+                    - background: '#4a148c'
+                    - cursor: default
+                  grid:
+                    - grid-template-areas: '"i n" "i s"'
+                    - grid-template-columns: 32px auto
+                    - grid-template-rows: auto auto
+                    - align-items: center
+                    - justify-items: start
+                    - column-gap: 8px
+                  icon:
+                    - width: 22px
+                    - height: 22px
+                    - color: '#ce93d8'
+                  name:
+                    - font-size: 14px
+                    - font-weight: '600'
+                    - color: '#ce93d8'
+                    - justify-self: start
+                    - text-align: left
+                  state:
+                    - font-size: 14px
+                    - font-weight: bold
+                    - color: '#ffffff'
+                    - justify-self: start
+                    - text-align: left
+      - type: grid
+        cards:
+          - type: heading
+            heading: Verlauf
+            heading_style: title
+            icon: mdi:chart-line
+          - type: custom:apexcharts-card
+            header:
+              title: Restzeit (3 Stunden)
+              show: true
+            graph_span: 3h
+            yaxis:
+              - min: 0
+                decimals: 0
+            series:
+              - entity: sensor.DEVICE_PREFIX_korb_1_restzeit
+                name: Korb 1 (oben)
+                type: line
+                curve: stepline
+                color: '#ce93d8'
+                stroke_width: 2
+                transform: return x / 60;
+              - entity: sensor.DEVICE_PREFIX_korb_2_restzeit
+                name: Korb 2 (unten)
+                type: line
+                curve: stepline
+                color: '#90caf9'
+                stroke_width: 2
+                transform: return x / 60;
+          - type: history-graph
+            title: Status der Körbe (24 Stunden)
+            hours_to_show: 24
+            entities:
+              - entity: sensor.DEVICE_PREFIX_korb_1_status
+                name: Korb 1 (oben)
+              - entity: sensor.DEVICE_PREFIX_korb_2_status
+                name: Korb 2 (unten)
