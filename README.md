@@ -93,6 +93,10 @@ Limitations: texts in the example are German, and its entity IDs use the German 
 - The sync mode with different times (status "waiting") is taken from the library but was never recorded with real data.
 - Tested on one model only (see above).
 
+## Tests
+
+Two offline test scripts with a faked cloud are in [`tests/`](tests/README.md). They need a Home Assistant Python environment and are not part of the CI workflow.
+
 ## Contributing
 
 Issues and pull requests are welcome. Please remove e-mail addresses, account IDs and device IDs from logs and diagnostics before posting.

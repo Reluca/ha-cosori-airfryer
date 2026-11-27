@@ -93,6 +93,10 @@ Hinweis: Die Entity-IDs im Beispiel nutzen die deutschen Namen (`..._korb_1_stat
 - Der Sync-Modus mit unterschiedlichen Zeiten (Status "Wartet") stammt aus der Bibliothek und wurde nie mit echten Daten aufgezeichnet.
 - Nur an einem Modell getestet (siehe oben).
 
+## Tests
+
+Zwei Offline-Testskripte mit nachgebauter Cloud liegen in [`tests/`](tests/README.md) (Beschreibung auf Englisch). Sie brauchen eine Python-Umgebung mit Home Assistant und gehören nicht zum CI-Workflow.
+
 ## Mitmachen
 
 Issues und Pull Requests sind willkommen. Vor dem Posten bitte E-Mail-Adressen, Konto- und Geräte-IDs aus Logs und Diagnosen entfernen.
